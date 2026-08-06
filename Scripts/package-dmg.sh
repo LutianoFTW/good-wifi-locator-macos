@@ -8,7 +8,7 @@ APP="$DIST/WiFiLocator.app"
 STAGE="$DIST/dmg-stage"
 VOLUME_NAME="WiFi Locator"
 DMG_RW="$DIST/WiFiLocator.rw.dmg"
-DMG_FINAL="$DIST/WiFiLocator-1.0.0-arm64.dmg"
+DMG_FINAL="$DIST/WiFiLocator-1.1.0-arm64.dmg"
 
 if [[ ! -d "$APP" ]]; then
   echo "App not found at $APP — run Scripts/build.sh first." >&2

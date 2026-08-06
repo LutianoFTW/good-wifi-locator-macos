@@ -8,6 +8,12 @@ APP="$DIST/WiFiLocator.app"
 MACOS_DIR="$APP/Contents/MacOS"
 RES_DIR="$APP/Contents/Resources"
 SRC_DIR="$ROOT/Sources/WiFiLocator"
+
+# Prefer full Xcode when available (SwiftUI macros require it).
+if [[ -d "/Applications/Xcode.app/Contents/Developer" ]]; then
+  export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+fi
+
 SDK="$(xcrun --sdk macosx --show-sdk-path)"
 MIN_OS="14.0"
 TARGET="arm64-apple-macos${MIN_OS}"

@@ -19,6 +19,10 @@ struct WiFiLocatorApp: App {
                     Task { await appModel.scanAndLocate() }
                 }
                 .keyboardShortcut("r", modifiers: [.command])
+                Button("Settings…") {
+                    appModel.showSettings = true
+                }
+                .keyboardShortcut(",", modifiers: [.command])
             }
         }
     }

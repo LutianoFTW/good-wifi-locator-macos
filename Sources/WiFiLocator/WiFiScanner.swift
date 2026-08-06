@@ -1,9 +1,8 @@
 import Foundation
 import CoreWLAN
-import CoreLocation
 
 /// Scans nearby Wi‑Fi access points via CoreWLAN.
-/// On macOS Sonoma+, Location Services authorization is required for SSID/BSSID.
+/// On macOS Sonoma+, Location TCC authorization is often required for SSID/BSSID.
 final class WiFiScanner {
     enum ScanError: LocalizedError {
         case noInterface
@@ -23,8 +22,8 @@ final class WiFiScanner {
     }
 
     func scan() throws -> [WiFiNetwork] {
-        guard let client = CWWiFiClient.shared(),
-              let interface = client.interface() else {
+        let client = CWWiFiClient.shared()
+        guard let interface = client.interface() else {
             throw ScanError.noInterface
         }
 
@@ -74,6 +73,7 @@ final class WiFiScanner {
             case .band2GHz: return "2.4 GHz"
             case .band5GHz: return "5 GHz"
             case .band6GHz: return "6 GHz"
+            case .bandUnknown: break
             @unknown default: break
             }
         }
@@ -92,6 +92,7 @@ final class WiFiScanner {
         case .width40MHz: return "40 MHz"
         case .width80MHz: return "80 MHz"
         case .width160MHz: return "160 MHz"
+        case .widthUnknown: return "—"
         @unknown default: return "—"
         }
     }
@@ -107,7 +108,7 @@ final class WiFiScanner {
         if network.supportsSecurity(.wpaPersonal) || network.supportsSecurity(.wpaEnterprise) {
             return "WPA"
         }
-        if network.supportsSecurity(.dynamicWEP) || network.supportsSecurity(.wep) {
+        if network.supportsSecurity(.dynamicWEP) || network.supportsSecurity(CWSecurity(rawValue: 1)!) {
             return "WEP"
         }
         if network.supportsSecurity(.none) {

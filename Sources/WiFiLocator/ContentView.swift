@@ -15,6 +15,14 @@ struct ContentView: View {
         }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
+                Picker("Mode", selection: $model.locateMode) {
+                    ForEach(LocateMode.allCases) { mode in
+                        Text(mode == .internetWiFi ? "Internet Wi‑Fi" : "Location Services").tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .frame(minWidth: 260)
+
                 Button {
                     Task { await model.scanAndLocate() }
                 } label: {
@@ -43,7 +51,17 @@ struct ContentView: View {
                     Label("Open in Maps", systemImage: "map")
                 }
                 .disabled(model.location == nil)
+
+                Button {
+                    model.showSettings = true
+                } label: {
+                    Label("Settings", systemImage: "gearshape")
+                }
             }
+        }
+        .sheet(isPresented: $model.showSettings) {
+            SettingsView()
+                .environmentObject(model)
         }
         .onChange(of: model.location?.latitude) { _, _ in
             updateCamera()
@@ -148,7 +166,7 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
             Text("No networks scanned yet")
                 .font(.headline)
-            Text("Press Scan & Locate to capture nearby access points and estimate your position. Location Services permission is required.")
+            Text("Press Scan & Locate to capture nearby access points. Default mode looks up BSSIDs in online Wi‑Fi databases (no Core Location fix).")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
