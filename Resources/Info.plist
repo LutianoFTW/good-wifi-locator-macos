@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>WiFiLocator</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.wifilocator.app</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>WiFi Locator</string>
+	<key>CFBundleDisplayName</key>
+	<string>WiFi Locator</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSSupportsAutomaticTermination</key>
+	<true/>
+	<key>NSSupportsSuddenTermination</key>
+	<true/>
+	<key>NSLocationUsageDescription</key>
+	<string>WiFi Locator needs Location Services to read nearby Wi‑Fi network names and to estimate your Mac’s position from the surrounding access points.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>WiFi Locator needs Location Services to read nearby Wi‑Fi network names and to estimate your Mac’s position from the surrounding access points.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>WiFi Locator needs Location Services to read nearby Wi‑Fi network names and to estimate your Mac’s position from the surrounding access points.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+</dict>
+</plist>
